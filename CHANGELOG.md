@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.1.0](https://github.com/roquerodrigo/midea-dishwasher-api/compare/v2.0.1...v2.1.0) (2026-11-30)
+
+Adds child lock control and status, and LAN discovery of Midea appliances.
+
+### New features
+
+- Added set_child_lock(enabled=...) to enable or disable the dishwasher's child lock, and a child_lock field in the decoded status; the machine ignores the command while powered off. ([#85](https://github.com/roquerodrigo/midea-dishwasher-api/pull/85))
+- Added discover() to find Midea appliances on the local network by UDP broadcast, returning each device's IP, id, type, protocol version and port, with optional filtering by device type. ([#88](https://github.com/roquerodrigo/midea-dishwasher-api/pull/88))
+
 ## [2.0.1](https://github.com/roquerodrigo/midea-dishwasher-api/compare/v2.0.0...v2.0.1) (2026-11-22)
 
 Commands and queries now wait for the dishwasher's actual reply, so lost commands and undetected wrong device IDs are fixed.
